@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.exampleZZZZZZZZZZZZZZZZZZZZZZZZ.tacz_everything_bullet.EverythingBulletCarrier;
+import org.exampleZZZZZZZZZZZZZZZZZZZZZZZZ.tacz_everything_bullet.TebFireContext;
 import org.exampleZZZZZZZZZZZZZZZZZZZZZZZZ.tacz_everything_bullet.TebNbtUtil;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -48,7 +49,12 @@ public abstract class EntityKineticBulletMixin implements EverythingBulletCarrie
     private void teb$captureContainedItem(EntityType<?> type, Level level, LivingEntity shooter, ItemStack ammoStack,
                                            ResourceLocation ammoId, ResourceLocation gunId, ResourceLocation gunDisplayId,
                                            boolean tracer, GunData gunData, BulletData bulletData, CallbackInfo ci) {
-        ItemStack contained = TebNbtUtil.readContainedItem(ammoStack);
+        // ここで渡されるammoStackは実は「銃本体」のItemStackであり、実際に消費された
+        // 弾薬のItemStackではない(Taczは弾薬の識別をammoId文字列だけで行っており、
+        // 実際にインベントリから取り出した弾薬本体はここには渡されない)。そのため、
+        // AbstractGunItemMixinが取り出し時に捕捉したものをTebFireContext経由で受け取る。
+        ItemStack actualAmmo = TebFireContext.consumeLastExtractedAmmo();
+        ItemStack contained = TebNbtUtil.readContainedItem(actualAmmo);
         if (!contained.isEmpty()) {
             this.teb$containedItem = contained;
         }

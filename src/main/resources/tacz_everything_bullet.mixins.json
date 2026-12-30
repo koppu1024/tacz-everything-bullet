@@ -6,7 +6,8 @@
   "refmap": "tacz_everything_bullet.refmap.json",
   "mixins": [
     "EntityKineticBulletMixin",
-    "EntityBulletRendererMixin"
+    "EntityBulletRendererMixin",
+    "AbstractGunItemMixin"
   ],
   "client": [
   ],

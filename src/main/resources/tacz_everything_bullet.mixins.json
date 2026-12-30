@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.exampleZZZZZZZZZZZZZZZZZZZZZZZZ.tacz_everything_bullet.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "tacz_everything_bullet.refmap.json",
+  "mixins": [
+    "EntityKineticBulletMixin",
+    "EntityBulletRendererMixin"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

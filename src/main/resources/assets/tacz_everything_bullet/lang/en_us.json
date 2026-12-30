@@ -1,5 +1,7 @@
 {
   "item.tacz_everything_bullet.everything_bullet": "Everything Bullet",
   "item.tacz_everything_bullet.everything_bullet.contains": "Contains: %s",
+  "item.tacz_everything_bullet.everything_gun": "Everything Gun",
+  "item.tacz_everything_bullet.everything_gun.base_gun": "Base gun: %s",
   "itemGroup.tacz_everything_bullet.main": "Tacz everything bullet"
 }

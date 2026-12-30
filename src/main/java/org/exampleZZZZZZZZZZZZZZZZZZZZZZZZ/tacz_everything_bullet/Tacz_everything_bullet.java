@@ -10,6 +10,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.exampleZZZZZZZZZZZZZZZZZZZZZZZZ.tacz_everything_bullet.item.EverythingBulletItem;
+import org.exampleZZZZZZZZZZZZZZZZZZZZZZZZ.tacz_everything_bullet.item.EverythingGunItem;
 import org.exampleZZZZZZZZZZZZZZZZZZZZZZZZ.tacz_everything_bullet.recipe.ModRecipes;
 
 @Mod(Tacz_everything_bullet.MODID)
@@ -24,11 +25,17 @@ public class Tacz_everything_bullet {
     public static final RegistryObject<Item> EVERYTHING_BULLET = ITEMS.register("everything_bullet",
             () -> new EverythingBulletItem(new Item.Properties()));
 
+    public static final RegistryObject<Item> EVERYTHING_GUN = ITEMS.register("everything_gun",
+            () -> new EverythingGunItem(new Item.Properties()));
+
     public static final RegistryObject<CreativeModeTab> MAIN_TAB = CREATIVE_MODE_TABS.register("main",
             () -> CreativeModeTab.builder()
                     .title(net.minecraft.network.chat.Component.translatable("itemGroup.tacz_everything_bullet.main"))
                     .icon(() -> EVERYTHING_BULLET.get().getDefaultInstance())
-                    .displayItems((parameters, output) -> output.accept(EVERYTHING_BULLET.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(EVERYTHING_BULLET.get());
+                        output.accept(EVERYTHING_GUN.get());
+                    })
                     .build());
 
     public Tacz_everything_bullet() {

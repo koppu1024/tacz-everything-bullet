@@ -3,13 +3,12 @@ package org.exampleZZZZZZZZZZZZZZZZZZZZZZZZ.tacz_everything_bullet.mixin;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.tacz.guns.client.renderer.entity.EntityBulletRenderer;
 import com.tacz.guns.entity.EntityKineticBullet;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.exampleZZZZZZZZZZZZZZZZZZZZZZZZ.tacz_everything_bullet.EverythingBulletCarrier;
+import org.exampleZZZZZZZZZZZZZZZZZZZZZZZZ.tacz_everything_bullet.TebRenderUtil;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -31,15 +30,12 @@ public abstract class EntityBulletRendererMixin {
             return;
         }
 
-        Minecraft minecraft = Minecraft.getInstance();
-        BakedModel model = minecraft.getItemRenderer().getModel(contained, bullet.level(), null, bullet.getId());
-
         poseStack.pushPose();
         // Taczの弾モデルは小さいスケールで描画される想定のため、通常アイテムより縮小する。
         // 見た目の縮尺は暫定値。実機で見て調整が必要。
         poseStack.scale(0.5F, 0.5F, 0.5F);
-        minecraft.getItemRenderer().render(contained, ItemDisplayContext.GROUND, false, poseStack, buffer,
-                packedLight, OverlayTexture.NO_OVERLAY, model);
+        TebRenderUtil.renderAsItem(contained, ItemDisplayContext.GROUND, poseStack, buffer,
+                packedLight, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
 
         ci.cancel();

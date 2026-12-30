@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.exampleZZZZZZZZZZZZZZZZZZZZZZZZ.tacz_everything_bullet.TebNbtUtil;
+import org.exampleZZZZZZZZZZZZZZZZZZZZZZZZ.tacz_everything_bullet.TebRenderUtil;
 
 /**
  * everything弾の見た目を決定するBEWLR。
@@ -32,22 +33,17 @@ public class EverythingBulletItemRenderer extends BlockEntityWithoutLevelRendere
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext displayContext, PoseStack poseStack,
                               MultiBufferSource buffer, int packedLight, int packedOverlay) {
-        Minecraft minecraft = Minecraft.getInstance();
-        boolean leftHand = displayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
-
         ItemStack contained = TebNbtUtil.readContainedItem(stack);
-        BakedModel model;
-        ItemStack renderedStack;
         if (!contained.isEmpty()) {
-            renderedStack = contained;
-            model = minecraft.getItemRenderer().getModel(contained, minecraft.level, null, 0);
-        } else {
-            renderedStack = stack;
-            model = minecraft.getModelManager().getModel(EMPTY_MODEL);
+            TebRenderUtil.renderAsItem(contained, displayContext, poseStack, buffer, packedLight, packedOverlay);
+            return;
         }
 
+        Minecraft minecraft = Minecraft.getInstance();
+        boolean leftHand = displayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
+        BakedModel model = minecraft.getModelManager().getModel(EMPTY_MODEL);
         poseStack.pushPose();
-        minecraft.getItemRenderer().render(renderedStack, displayContext, leftHand, poseStack, buffer,
+        minecraft.getItemRenderer().render(stack, displayContext, leftHand, poseStack, buffer,
                 packedLight, packedOverlay, model);
         poseStack.popPose();
     }

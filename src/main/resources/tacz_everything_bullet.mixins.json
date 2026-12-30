@@ -7,7 +7,9 @@
   "mixins": [
     "EntityKineticBulletMixin",
     "EntityBulletRendererMixin",
-    "AbstractGunItemMixin"
+    "AbstractGunItemMixin",
+    "AttachmentDataUtilsMixin",
+    "GunItemRendererWrapperMixin"
   ],
   "client": [
   ],

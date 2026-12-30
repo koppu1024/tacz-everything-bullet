@@ -16,6 +16,14 @@ public final class ModRecipes {
             RECIPE_SERIALIZERS.register("infuse_ammo",
                     () -> new SimpleCraftingRecipeSerializer<>(InfuseAmmoRecipe::new));
 
+    public static final RegistryObject<RecipeSerializer<BindGunRecipe>> BIND_GUN_SERIALIZER =
+            RECIPE_SERIALIZERS.register("bind_gun",
+                    () -> new SimpleCraftingRecipeSerializer<>(BindGunRecipe::new));
+
+    public static final RegistryObject<RecipeSerializer<CombineGunBonusRecipe>> COMBINE_GUN_BONUS_SERIALIZER =
+            RECIPE_SERIALIZERS.register("combine_gun_bonus",
+                    () -> new SimpleCraftingRecipeSerializer<>(CombineGunBonusRecipe::new));
+
     private ModRecipes() {
     }
 }

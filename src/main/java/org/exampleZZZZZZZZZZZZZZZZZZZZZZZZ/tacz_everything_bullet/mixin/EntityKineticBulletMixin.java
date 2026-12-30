@@ -31,6 +31,9 @@ public abstract class EntityKineticBulletMixin implements EverythingBulletCarrie
     @Unique
     private ItemStack teb$containedItem = ItemStack.EMPTY;
 
+    @Unique
+    private ItemStack teb$gunBonusItem = ItemStack.EMPTY;
+
     @Override
     public ItemStack teb$getContainedItem() {
         return this.teb$containedItem;
@@ -58,22 +61,38 @@ public abstract class EntityKineticBulletMixin implements EverythingBulletCarrie
         if (!contained.isEmpty()) {
             this.teb$containedItem = contained;
         }
+
+        // こちらのammoStackは実際には銃本体のItemStackなので、everything銃で
+        // 銃に注入したボーナスアイテムの読み取りにはそのまま使える。
+        ItemStack gunBonus = TebNbtUtil.readGunBonusItem(ammoStack);
+        if (!gunBonus.isEmpty()) {
+            this.teb$gunBonusItem = gunBonus;
+        }
     }
 
     @Inject(method = "writeSpawnData", at = @At("RETURN"), remap = false)
     private void teb$writeSpawnData(FriendlyByteBuf buf, CallbackInfo ci) {
         buf.writeItem(this.teb$containedItem);
+        buf.writeItem(this.teb$gunBonusItem);
     }
 
     @Inject(method = "readSpawnData", at = @At("RETURN"), remap = false)
     private void teb$readSpawnData(FriendlyByteBuf buf, CallbackInfo ci) {
         this.teb$containedItem = buf.readItem();
+        this.teb$gunBonusItem = buf.readItem();
     }
 
     @Inject(method = "getDamage", at = @At("RETURN"), cancellable = true, remap = false)
     private void teb$addContainedItemDamage(Vec3 vec3, CallbackInfoReturnable<Float> cir) {
+        float bonus = 0.0F;
         if (!this.teb$containedItem.isEmpty()) {
-            cir.setReturnValue(cir.getReturnValueF() + TebNbtUtil.getAttackDamage(this.teb$containedItem));
+            bonus += TebNbtUtil.getAttackDamage(this.teb$containedItem);
+        }
+        if (!this.teb$gunBonusItem.isEmpty()) {
+            bonus += TebNbtUtil.getAttackDamage(this.teb$gunBonusItem);
+        }
+        if (bonus != 0.0F) {
+            cir.setReturnValue(cir.getReturnValueF() + bonus);
         }
     }
 }

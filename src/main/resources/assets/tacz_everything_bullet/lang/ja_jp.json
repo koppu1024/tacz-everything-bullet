@@ -1,5 +1,7 @@
 {
   "item.tacz_everything_bullet.everything_bullet": "everything弾",
   "item.tacz_everything_bullet.everything_bullet.contains": "収納物: %s",
+  "item.tacz_everything_bullet.everything_gun": "everything銃",
+  "item.tacz_everything_bullet.everything_gun.base_gun": "元となる銃: %s",
   "itemGroup.tacz_everything_bullet.main": "Tacz everything bullet"
 }
